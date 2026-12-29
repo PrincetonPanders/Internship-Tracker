@@ -213,6 +213,58 @@ button[type="submit"]:hover {
     cursor: grabbing;
 }
 
+/* Improved application layout */
+#application-list li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.application-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 20px;
+    row-gap: 8px;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.application-details strong {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 16px;
+}
+
+.application-status {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 14px;
+    color: #2563eb;
+}
+
+.application-date {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    text-align: right;
+    font-size: 13px;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .application-details {
+        grid-template-columns: 1fr;
+    }
+
+    .application-date {
+        grid-column: 1;
+        grid-row: 3;
+        text-align: left;
+    }
+}
+
 #application-list li.drag-over {
     border: 1px dashed #2563eb;
     background: #eff6ff;
