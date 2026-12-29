@@ -1,16 +1,44 @@
 const form = document.getElementById("application-form");
 const list = document.getElementById("application-list");
 
+// Load previously saved applications
+let applications = JSON.parse(
+    localStorage.getItem("applications") || "[]"
+);
+
+// Display all applications
+function renderApplications() {
+    list.innerHTML = "";
+
+    applications.forEach(function(application) {
+        const item = document.createElement("li");
+
+        item.textContent = `${application.company} - ${application.position} - ${application.status}`;
+
+        list.appendChild(item);
+    });
+}
+
+// Handle new applications
 form.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const company = document.getElementById("company").value;
-    const position = document.getElementById("position").value;
-    const status = document.getElementById("status").value;
+    const application = {
+        company: document.getElementById("company").value,
+        position: document.getElementById("position").value,
+        status: document.getElementById("status").value
+    };
 
-    const item = document.createElement("li");
-    item.textContent = `${company} - ${position} - ${status}`;
+    applications.push(application);
 
-    list.appendChild(item);
+    localStorage.setItem(
+        "applications",
+        JSON.stringify(applications)
+    );
+
+    renderApplications();
     form.reset();
 });
+
+// Display saved applications when the page loads
+renderApplications();
