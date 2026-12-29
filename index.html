@@ -1,27 +1,51 @@
-<h1>Internship Tracker</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>Internship Tracker</h1>
+            <p>Manage your applications in one place.</p>
+        </header>
 
-<form id="application-form">
-    <label>Company:</label>
-    <input type="text" id="company" required>
+        <section class="panel">
+            <h2>Add Application</h2>
 
-    <label>Position:</label>
-    <input type="text" id="position" required>
+            <form id="application-form">
+                <label for="company">Company</label>
+                <input type="text" id="company" placeholder="e.g. NVIDIA" required>
 
-    <label>Status:</label>
-    <select id="status">
-        <option>Applied</option>
-        <option>Interviewing</option>
-        <option>Accepted</option>
-        <option>Rejected</option>
-    </select>
+                <label for="position">Position</label>
+                <input type="text" id="position" placeholder="e.g. Software Engineer Intern" required>
 
-    <button type="submit">Add Application</button>
-</form>
+                <label for="status">Status</label>
+                <select id="status">
+                    <option>Interested</option>
+                    <option>Applied</option>
+                    <option>Interviewing</option>
+                    <option>Accepted</option>
+                    <option>Rejected</option>
+                </select>
 
-<h2>My Applications</h2>
+                <button type="submit">Add Application</button>
+            </form>
+        </section>
 
-<button type="button" id="clear-all">Clear All</button>
+        <section class="panel">
+            <div class="section-header">
+                <h2>My Applications</h2>
+                <button type="button" id="clear-all">Clear All</button>
+            </div>
 
-<ul id="application-list"></ul>
+            <ul id="application-list"></ul>
+        </section>
+    </main>
 
-html <script src="script.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
