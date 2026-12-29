@@ -1,0 +1,167 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 0 24px;
+}
+
+header {
+    margin-bottom: 32px;
+}
+
+h1 {
+    font-size: 36px;
+    letter-spacing: -1.5px;
+    margin: 0 0 10px;
+}
+
+header p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+h2 {
+    font-size: 21px;
+    margin: 0 0 24px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button[type="submit"] {
+    background: #2563eb;
+    color: white;
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    background: #1d4ed8;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    margin: 0;
+}
+
+#clear-all {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+#application-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#application-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    overflow-wrap: anywhere;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+#application-list button {
+    background: #fee2e2;
+    color: #b91c1c;
+    flex-shrink: 0;
+}
+
+#application-list button:hover,
+#clear-all:hover {
+    background: #fecaca;
+}
+
+#application-list:empty::after {
+    content: "No applications yet. Add one above to get started.";
+    display: block;
+    text-align: center;
+    padding: 24px;
+    color: #94a3b8;
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 24px auto;
+        padding: 0 16px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    #application-list li {
+        flex-wrap: wrap;
+    }
+}
